@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="uk" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Архівна верифікація першоджерел історії України (XVIII–XXI ст.)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            navy: '#0B1F3A',
+            cobalt: '#1D4ED8',
+            azure: '#0284C7',
+            skybright: '#38BDF8',
+            archgold: '#F59E0B',
+            vergreen: '#059669',
+            gaprose: '#E11D48',
+            digviolet: '#7C3AED'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F1F5F9;
+      color: #1E293B;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 300px;
+      max-height: 400px;
+    }
+    .chart-container-sm {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 290px;
+      max-height: 360px;
+    }
+    .chart-container-wide {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+      height: 320px;
+      max-height: 400px;
+    }
+    @media (min-width: 768px) {
+      .chart-container {
+        height: 340px;
+      }
+      .chart-container-wide {
+        height: 360px;
+      }
+    }
+    .hero-pattern {
+      background-color: #0B1F3A;
+      background-image:
+        radial-gradient(at 12% 18%, rgba(29, 78, 216, 0.45) 0px, transparent 52%),
+        radial-gradient(at 88% 12%, rgba(2, 132, 199, 0.35) 0px, transparent 48%),
+        radial-gradient(at 72% 88%, rgba(245, 158, 11, 0.18) 0px, transparent 45%);
+    }
+    .nav-active {
+      color: #1D4ED8 !important;
+      border-bottom-color: #1D4ED8 !important;
+      background-color: rgba(29, 78, 216, 0.06);
+    }
+    .tab-active {
+      background-color: #1D4ED8;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+    }
+    .timeline-line::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20px;
+      width: 4px;
+      background: linear-gradient(180deg, #1D4ED8 0%, #0284C7 45%, #F59E0B 78%, #7C3AED 100%);
+      border-radius: 9999px;
+    }
+    @media (min-width: 768px) {
+      .timeline-line::before {
+        left: 50%;
+        transform: translateX(-50%);
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .flow-arrow-h::after {
+      content: '➔';
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #1D4ED8;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cobalt selection:text-white">
+
+  <nav id="stickyNav" class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-14 gap-4">
+        <a href="#overview" class="flex items-center gap-2 shrink-0 group">
+          <span class="w-8 h-8 rounded-lg bg-navy text-archgold flex items-center justify-center text-base font-bold shadow-sm">📜</span>
+          <span class="hidden sm:inline text-sm font-bold tracking-tight text-navy group-hover:text-cobalt transition-colors">Архівний аудит 032</span>
+        </a>
+        <div class="flex items-center gap-1 overflow-x-auto no-scrollbar text-xs sm:text-sm font-medium h-full">
+          <a href="#overview" data-nav="overview" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Огляд</a>
+          <a href="#coverage" data-nav="coverage" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Треки й архіви</a>
+          <a href="#timeline" data-nav="timeline" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Хронологія</a>
+          <a href="#holodomor" data-nav="holodomor" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Голодомор 1932</a>
+          <a href="#digital" data-nav="digital" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Цифра і війна</a>
+          <a href="#protocol" data-nav="protocol" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Протокол відсіювання</a>
+          <a href="#registry" data-nav="registry" class="nav-link px-3 h-full flex items-center border-b-2 border-transparent text-slate-600 hover:text-cobalt whitespace-nowrap transition-colors">Реєстр джерел</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <header id="overview" class="hero-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-20 md:pt-16 md:pb-24 relative z-10">
+      <div class="flex flex-wrap items-center gap-2 mb-5">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-cobalt/40 border border-skybright/40 text-sky-100">🏛️ Центральні державні архіви України</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-archgold/20 border border-archgold/50 text-amber-200">📐 ДСТУ 8302:2015</span>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-vergreen/25 border border-emerald-400/40 text-emerald-100">🛡️ Протокол нульових галюцинацій</span>
+      </div>
+      <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight max-w-4xl text-white">
+        Архівна верифікація першоджерел історії України (XVIII–XXI ст.)
+      </h1>
+      <p class="mt-5 text-base sm:text-lg text-slate-200 max-w-3xl leading-relaxed">
+        Інтерактивний археографічний звіт за фондами <strong class="text-white">ЦДІАК України</strong>, <strong class="text-white">ЦДАВО України</strong>, <strong class="text-white">ЦДАГО України</strong> та <strong class="text-white">ГДА СБУ</strong>. Візуалізація доказової бази для наукових досліджень за спеціальністю 032 «Історія та археологія»: від ліквідації автономії козацької Гетьманщини до народжено-цифрових колекцій російсько-української війни.
+      </p>
+
+      <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-sky-200">Верифіковано</span>
+            <span class="text-xl">✅</span>
+          </div>
+          <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-white">8</div>
+          <div class="mt-1 text-xs text-slate-200">автентичних першоджерел (повний цикл 5 реквізитів)</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-200">Архівна мережа</span>
+            <span class="text-xl">🏛️</span>
+          </div>
+          <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-archgold">4 / 12</div>
+          <div class="mt-1 text-xs text-slate-200">центральні архіви та перевірені фонди (Табл. 2)</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-rose-200">Відсіяно аудитом</span>
+            <span class="text-xl">🔍</span>
+          </div>
+          <div class="mt-2 text-3xl sm:text-4xl font-extrabold text-rose-300">10</div>
+          <div class="mt-1 text-xs text-slate-200">кандидатів через неповноту шифру чи атрибуції</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-5 shadow-lg">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-200">Archium (ЦДІАК)</span>
+            <span class="text-xl">🌐</span>
+          </div>
+          <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-emerald-300">2 593 177</div>
+          <div class="mt-1 text-xs text-slate-200">оприлюднених цифрових копій у вільному доступі</div>
+        </div>
+      </div>
+
+      <div class="mt-8 bg-navy/60 border border-white/15 rounded-xl px-5 py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm text-slate-200">
+        <div>
+          <span class="font-semibold text-archgold">Хронологічна дуга:</span> основна доказова лінія <strong>1775–1949 рр.</strong> (супровідні справи від 1765 р., фонди Archium від 1560 р.) з переходом до цифрових воєнних колекцій <strong>2022–2025 рр.</strong>
+        </div>
+        <div class="shrink-0 font-mono text-sky-300">
+          Статус звіту: 21.12.2026
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-8 pb-20 space-y-14 relative z-20">
+
+    <section id="coverage" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-xl bg-blue-50 text-cobalt flex items-center justify-center text-xl">📊</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-cobalt">Розділ 1 · Охоплення та структура пошуку</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Баланс верифікації за 6 треками та 4 архівами</h2>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed max-w-4xl">
+          У межах джерелознавчого аудиту опрацьовано шість тематичних вузлів — від інкорпорації Гетьманщини до документування сучасної війни. Зіставлення повністю підтверджених документів із відсіяними кандидатами демонструє нерівномірність відкритої цифровізації: найщільніше задокументовано Треки 1, 3 і 5, тоді як <strong class="text-gaprose">Трек 2 (1919–1920 рр.)</strong> оголив інституційну прогалину онлайн-доступу до повних PDF профільних журналів НАН України.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-cobalt mb-2">Порівняння категорій</span>
+            <h3 class="text-lg font-bold text-navy">Верифіковані першоджерела vs відсіяні кандидати</h3>
+            <p class="text-sm text-slate-500 mt-1">Кількість одиниць у межах кожного з 6 тематичних треків (загалом 8 прийнято, 10 відсіяно).</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="tracksChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
+            <span class="text-gaprose font-bold shrink-0">⚠️ Висновок:</span>
+            <span>Трек 2 не містить жодного документа в основній матриці (0 прийнято, 3 відсіяно) через технічну недоступність повних текстів і виносок PDF-випусків <em>«З архівів ВУЧК–ГПУ–НКВД–КГБ»</em> (2011, № 1).</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-vergreen mb-2">Частка в ядрі (n = 8)</span>
+            <h3 class="text-lg font-bold text-navy">Розподіл верифікованих джерел за архівами</h3>
+            <p class="text-sm text-slate-500 mt-1">Збереження 8 ключових першоджерел із Таблиці 1 у чотирьох установах.</p>
+          </div>
+          <div class="chart-container-sm flex-1 flex items-center">
+            <canvas id="archiveDonutChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
+            <span class="text-cobalt font-bold shrink-0">ℹ️ Контекст:</span>
+            <span>Найбільшу частку (3 із 8, або 37,5%) зосереджено у <strong>ЦДАГО України</strong> (Ф. 1, різні керівні описи КП(б)У); ЦДІАК і ЦДАВО мають по 2 документи, ГДА СБУ — 1 основний документ плюс супровідні комплекси.</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-12 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700">Аудит фондів (Таблиця 2)</span>
+              <h3 class="text-xl font-bold text-navy">Охоплення перевірених архівних фондів за установами</h3>
+              <p class="text-sm text-slate-600 leading-relaxed">
+                Окрім восьми основних справ, перевірено назви та крайні дати ще супровідних і аудитних фондів (разом <strong>12 фондів</strong> у Таблиці 2). Впорядкований графік показує, що найбільшу фондову різноманітність забезпечили <strong>ЦДАВО України</strong> (Ф. 2, 24, 166, 1064, 3833) та <strong>ЦДІАК України</strong> (Ф. 54, 220, 442, 707).
+              </p>
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 text-xs text-slate-600 space-y-1">
+                <div><strong class="text-navy">Особливість ЦДАГО (Ф. 1):</strong> один мегафонд ЦК КПУ (1917–1991 рр.), але в дослідженні залучено щонайменше 4 окремі описи (оп. 6, 7, 16, 20).</div>
+                <div><strong class="text-navy">Особливість ГДА СБУ (Ф. 13):</strong> облікова одиниця «Опис» відсутня — справи нумеруються наскрізно з поділом на томи (<span class="font-mono">Спр. Т.</span>).</div>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              <div class="chart-container-wide">
+                <canvas id="fondsChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="timeline" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-xl bg-amber-50 text-archgold flex items-center justify-center text-xl">⏱️</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-600">Розділ 2 · Історико-хронологічний наратив</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Понад два століття документальної деконструкції міфів</h2>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed max-w-4xl">
+          Ключова методологічна перевага відібраних першоджерел — спростування імперських і радянських міфів власним внутрішнім діловодством самих режимів у поєднанні з оригінальними актами української державності. Таймлайн нижче поєднує всі 8 верифікованих документів, супровідні віхи та прозору позначку прогалини 1919–1920 рр.
+        </p>
+      </div>
+
+      <div class="relative timeline-line py-4 space-y-8">
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="ml-12 md:ml-0 md:w-[46%] md:text-right bg-white rounded-2xl shadow-md border border-blue-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex md:justify-end items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-cobalt text-white">Док. 1 · Трек 1</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">3 серпня 1775 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Маніфест про ліквідацію Запорозької Січі</h3>
+            <p class="font-mono text-xs text-cobalt mt-1">ЦДІАК України. Ф. 220. Оп. 1. Спр. 630. Арк. 1–2 зв.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 italic">«нет теперь более Сечи Запорожской в политическом ея уродстве»</p>
+            <p class="text-xs text-slate-500 mt-1.5">Супровідне діловодство Другої Малоросійської колегії (Ф. 54, з перепису 1765 р. до рапорту 15.09.1775) спростовує міф про «добровільну інтеграцію».</p>
+          </div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-cobalt border-4 border-white shadow ring-2 ring-blue-200"></div>
+          <div class="hidden md:block md:w-[46%]"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="hidden md:block md:w-[46%]"></div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-cobalt border-4 border-white shadow ring-2 ring-blue-200"></div>
+          <div class="ml-12 md:ml-0 md:w-[46%] bg-white rounded-2xl shadow-md border border-blue-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-cobalt text-white">Док. 2 · Трек 1</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">22 вересня 1847 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Цензурне вилучення книг П. Куліша та М. Костомарова</h3>
+            <p class="font-mono text-xs text-cobalt mt-1">ЦДІАК України. Ф. 707. Оп. 261 (1847). Спр. 18. Арк. 3 і зв.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">Централізоване розпорядження О. Траскіна за постановою міністра С. Уварова вилучити твори кирило-мефодіївців із бібліотек Волині та 1-ї київської гімназії (арк. 4).</p>
+            <p class="text-xs text-slate-500 mt-1.5">Спростовує тезу, що імперська цензура виникла лише «епізодично» у 1863 р.</p>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="ml-12 md:ml-0 md:w-[46%] md:text-right bg-white rounded-2xl shadow-md border border-sky-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex md:justify-end items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-azure text-white">Док. 8 · Трек 6</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">1 серпня 1918 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Тимчасовий закон про верховне управління Української Держави</h3>
+            <p class="font-mono text-xs text-azure mt-1">ЦДАВО України. Ф. 1064. Оп. 1. Спр. 284. Арк. 1–4 зв.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">Поаркушно оцифрований акт за підписами Ф. Лизогуба й Завадського про конституційний механізм правонаступництва влади через Державний Сенат.</p>
+          </div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-azure border-4 border-white shadow ring-2 ring-sky-200"></div>
+          <div class="hidden md:block md:w-[46%]"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="hidden md:block md:w-[46%]"></div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-gaprose border-4 border-white shadow ring-2 ring-rose-200"></div>
+          <div class="ml-12 md:ml-0 md:w-[46%] bg-rose-50/80 rounded-2xl shadow-sm border-2 border-dashed border-gaprose/60 p-5">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-gaprose text-white">⚠️ Прогалина · Трек 2</span>
+              <span class="font-mono text-xs font-semibold text-rose-700">1919–1920 рр.</span>
+            </div>
+            <h3 class="font-bold text-rose-900 text-base">«Червоний терор» ВУЧК (очікує перевірки de visu)</h3>
+            <p class="text-xs sm:text-sm text-rose-800 mt-1.5">Попри відому цитату Київської губНК (лютий 1919 р.) про «нещадний розстріл заручників», жоден документ не пройшов повний 5-елементний цикл онлайн-верифікації через недоступні PDF-виноски.</p>
+            <p class="font-mono text-[11px] text-rose-700 mt-2">Орієнтири: ЦДАВО ф. 2 оп. 1; ГДА СБУ ф. 5 спр. 66646</p>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="ml-12 md:ml-0 md:w-[46%] md:text-right bg-white rounded-2xl shadow-md border border-emerald-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex md:justify-end items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-vergreen text-white">Док. 3 · Трек 3</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">12 січня 1930 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Судовий вирок щодо опору селян с. Парасковіївки</h3>
+            <p class="font-mono text-xs text-vergreen mt-1">ЦДАВО України. Ф. 24. Оп. 13. Спр. 68. Арк. 67</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 italic">«Вы грабите крестьян, забираете хлеб и имущество...»</p>
+            <p class="text-xs text-slate-500 mt-1.5">Фіксує відкритий опір хлібозаготівлям і солідарність громади на Донеччині.</p>
+          </div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-vergreen border-4 border-white shadow ring-2 ring-emerald-200"></div>
+          <div class="hidden md:block md:w-[46%]"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="hidden md:block md:w-[46%]"></div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-archgold border-4 border-white shadow ring-2 ring-amber-200"></div>
+          <div class="ml-12 md:ml-0 md:w-[46%] bg-white rounded-2xl shadow-md border border-amber-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-archgold text-navy">Док. 4 · Трек 3</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">25 жовтня 1932 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Постанова Політбюро ЦК КП(б)У про тиск на хлібозаготівлі</h3>
+            <p class="font-mono text-xs text-amber-700 mt-1">ЦДАГО України. Ф. 1. Оп. 20. Спр. 5362. Арк. 8</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">Зрив плану на 20 жовтня (18% місячного, 38% річного) став приводом вимагати «должного организующего нажима» замість допомоги голодуючим.</p>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="ml-12 md:ml-0 md:w-[46%] md:text-right bg-white rounded-2xl shadow-md border border-indigo-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex md:justify-end items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-indigo-600 text-white">Док. 5 · Трек 4</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">Поч. 1937 р. → 1938/1983</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Державний статус української мови перед русифікацією</h3>
+            <p class="font-mono text-xs text-indigo-700 mt-1">ЦДАГО України. Ф. 1. Оп. 7. Спр. 469. Арк. 103</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">Оргбюро ще вимагало українського діловодства напередодні директиви 10.04.1938 та постанови 20.04.1938 про обов’язкову російську мову; звіти МО УРСР 1983–1987 рр. (ЦДАВО ф. 166) фіксують пізню хвилю.</p>
+          </div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-indigo-600 border-4 border-white shadow ring-2 ring-indigo-200"></div>
+          <div class="hidden md:block md:w-[46%]"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="hidden md:block md:w-[46%]"></div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-azure border-4 border-white shadow ring-2 ring-sky-200"></div>
+          <div class="ml-12 md:ml-0 md:w-[46%] bg-white rounded-2xl shadow-md border border-sky-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-azure text-white">Док. 6 · Трек 5</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">Грудень 1940 р. / 30.06.1941</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Маніфест ОУН та Акт відновлення Української Держави</h3>
+            <p class="font-mono text-xs text-azure mt-1">ГДА СБУ. Ф. 13. Спр. 376. Т. 4. Арк. 17</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 italic">«У вільній самостійній Україні — вільне щасливе життя»</p>
+            <p class="text-xs text-slate-500 mt-1.5">У комплексі з Актом 30.06.1941 (ЦДАВО ф. 3833 оп. 1 спр. 5 арк. 3) спростовує міф про відсутність державницької мети, зберігаючи науковий баланс щодо контексту 1941 р.</p>
+          </div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="ml-12 md:ml-0 md:w-[46%] md:text-right bg-white rounded-2xl shadow-md border border-amber-300 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex md:justify-end items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-navy text-archgold">Док. 7 · Трек 5</span>
+              <span class="font-mono text-xs font-semibold text-slate-500">15 лютого 1949 р.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Доповідна прокурора Кошарського про спецгрупи МДБ</h3>
+            <p class="font-mono text-xs text-cobalt mt-1">ЦДАГО України. Ф. 1. Оп. 16. Спр. 68. Арк. 9–17</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2 italic">«...широко применяются т. н. спецгруппы, действующие под видом бандитов "УПА"»</p>
+            <p class="text-xs text-slate-500 mt-1.5">Внутрішній прокурорський документ спростовує заперечення провокаційних каральних практик МДБ (ранні публ. — арк. 2–10).</p>
+          </div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-navy border-4 border-white shadow ring-2 ring-amber-300"></div>
+          <div class="hidden md:block md:w-[46%]"></div>
+        </div>
+
+        <div class="relative flex flex-col md:flex-row md:items-center md:justify-between">
+          <div class="hidden md:block md:w-[46%]"></div>
+          <div class="absolute left-[11px] md:left-1/2 md:-translate-x-1/2 w-5 h-5 rounded-full bg-digviolet border-4 border-white shadow ring-2 ring-violet-200"></div>
+          <div class="ml-12 md:ml-0 md:w-[46%] bg-violet-50 rounded-2xl shadow-md border border-violet-200 p-5 hover:shadow-lg transition-shadow">
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded bg-digviolet text-white">Інституційний зсув · Трек 6</span>
+              <span class="font-mono text-xs font-semibold text-violet-700">2022–2025 рр.</span>
+            </div>
+            <h3 class="font-bold text-navy text-base">Платформа Archium і воєнні цифрові колекції</h3>
+            <p class="text-xs sm:text-sm text-slate-600 mt-2">Офіційні листи Укрдержархіву (04.03 і 03.04.2022) запустили формування електронних колекцій ЦДАЕА, ДАТО та ДАКО (~5 000 документів) із переходом від паперових шифрів до електронних метаданих.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="holodomor" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-xl bg-rose-50 text-gaprose flex items-center justify-center text-xl">⚖️</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gaprose">Розділ 3 · Кількісний доказ із партійного архіву</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Механізм примусу під час Голодомору 1932 р.</h2>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed max-w-4xl">
+          Постанова Політбюро ЦК КП(б)У від 25 жовтня 1932 р. (<span class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">ЦДАГО України, ф. 1, оп. 20, спр. 5362, арк. 8</span>) спростовує версію про «непередбачуване стихійне лихо». Замість продовольчої допомоги після зафіксованого обвалу хлібозаготівель станом на 20 жовтня керівництво УСРР наказує посилити партійний «нажим» — саме напередодні каральної операції ДПУ листопада 1932 р.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-gaprose mb-2">Статистика з аркуша 8</span>
+            <h3 class="text-lg font-bold text-navy">Виконання плану хлібозаготівель в УСРР (на 20.10.1932)</h3>
+            <p class="text-sm text-slate-500 mt-1">Частка виконаного плану та розрив недовиконання у відсотках (річний показник — порівняно з 1931 р.).</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="holodomorChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600">
+            У постанові названо обсяг 4-ї жовтневої п’ятиденки — лише <strong class="text-navy">60 214 т</strong> по всій Україні, що партійна верхівка кваліфікувала як «нічтожно малое количество».
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-navy text-white rounded-2xl shadow-md p-6 border border-slate-700">
+            <p class="text-xs font-bold uppercase tracking-wider text-archgold mb-2">Дослівна цитата · ЦДАГО ф. 1 оп. 20 спр. 5362 арк. 8</p>
+            <blockquote class="font-serif italic text-sm sm:text-base leading-relaxed text-slate-100">
+              «...продолжают иметь место неповоротливость и отсутствие должного организующего нажима на важнейшем сейчас участке – на участке борьбы за хлеб.»
+            </blockquote>
+            <p class="text-xs text-slate-300 mt-3">Пряма фіксація директивного примусу напередодні масового голоду зими–весни 1932–1933 рр.</p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-5">
+              <div class="text-xs font-semibold text-slate-500">За 4-ту п’ятиденку жовтня</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-cobalt mt-1">60 214 т</div>
+              <div class="text-[11px] text-slate-500 mt-1">заготовлено по всій УСРР</div>
+            </div>
+            <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-5">
+              <div class="text-xs font-semibold text-slate-500">Опір у січні 1930 р.</div>
+              <div class="text-2xl sm:text-3xl font-extrabold text-gaprose mt-1">37 / 12 000</div>
+              <div class="text-[11px] text-slate-500 mt-1">виступів селян та учасників*</div>
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <strong>*Примітка про джерело статистики січня 1930 р.:</strong> показники «37 масових виступів за участі 12 тис. осіб» наведено за вступною частиною видання <em>«Розсекречена пам’ять»</em> на базі комплексу <span class="font-mono text-xs">ГДА СБУ, ф. 16, оп. 25 (1951 р.), спр. 3</span>. Індивідуальні спецповідомлення 1932–1933 рр. із цієї справи включено до протоколу перевірки <em>de visu</em>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="digital" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-xl bg-violet-50 text-digviolet flex items-center justify-center text-xl">🌐</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-digviolet">Розділ 4 · Трек 6 та еволюція архівістики</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Платформа Archium та документування війни 2022–2025 рр.</h2>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed max-w-4xl">
+          Усупереч пострадянському стереотипу про «закритість архівів», українська архівна система в умовах повномасштабної агресії РФ масштабувала поаркушний відкритий доступ на платформі <strong>Archium</strong> та започаткувала ініціативне документування воєнних злочинів. Приблизно чотири п’яті (~80%) новітньої колекції <strong>ДАКО</strong> формують аудіовізуальні цифрові свідчення, що змінює саму парадигму архівного описування.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-cobalt p-5">
+          <div class="text-xs font-bold uppercase text-cobalt">ЦДІАК України</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">2 593 177</div>
+          <div class="text-xs text-slate-600 mt-1">цифрових копій на Archium (вкл. актові книги від XVI ст., Ф. 28)</div>
+          <a href="https://archium.cdiak.archives.gov.ua/fonds/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-cobalt hover:underline mt-3">archium.cdiak.archives.gov.ua ↗</a>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-azure p-5">
+          <div class="text-xs font-bold uppercase text-azure">ЦДАВО України</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">70 633</div>
+          <div class="text-xs text-slate-600 mt-1">опрацьовані справи, 1 983 описи та 627 бюксів мікрофільмів (колегія 27.03.2025)</div>
+          <a href="https://tsdavo.gov.ua/gmedia-album/f-1064-op-1-spr-284-ark-1-4-zv/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-azure hover:underline mt-3">tsdavo.gov.ua (Ф. 1064) ↗</a>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-vergreen p-5">
+          <div class="text-xs font-bold uppercase text-vergreen">ДАКО (Київщина)</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">~5 000</div>
+          <div class="text-xs text-slate-600 mt-1">документів війни з офіційних джерел (зростання у 5 разів від старту)</div>
+          <span class="inline-flex items-center gap-1 text-xs font-medium text-slate-400 mt-3">Без паперового шифру</span>
+        </div>
+        <div class="bg-white rounded-2xl shadow-md border-t-4 border-digviolet p-5">
+          <div class="text-xs font-bold uppercase text-digviolet">ЦДАЕА · ДАТО · ЦДАГОУ</div>
+          <div class="text-2xl sm:text-3xl font-extrabold text-navy mt-1">2022+</div>
+          <div class="text-xs text-slate-600 mt-1">ЦДАЕА (з 18.03.2022), ДАТО «Сто днів неоголошеної війни», ЦДАГОУ (Ф. 263)</div>
+          <a href="https://e.tsdahou.archives.gov.ua/" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-xs font-semibold text-digviolet hover:underline mt-3">e.tsdahou.archives.gov.ua ↗</a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-violet-50 text-digviolet mb-2">Зміна в часі · ДАКО</span>
+            <h3 class="text-lg font-bold text-navy">Масштабування «Колекції документів війни на Київщині»</h3>
+            <p class="text-sm text-slate-500 mt-1">Співвідношення типів медіа між первинним відбором (~1 000 од.) та розширеним фондом (~5 000 од.).</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="dakoGrowthChart"></canvas>
+          </div>
+          <p class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
+            Примітка: у журналі <em>«Архіви України»</em> наведено оцінкові показники («&gt;170», «~250», «&gt;500» для первинного етапу та «&gt;1 000», «~1 200», «~3 000» для розширеної колекції).
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-700 mb-2">Структура носіїв</span>
+            <h3 class="text-lg font-bold text-navy">Частка медіатипів у розширеній колекції ДАКО</h3>
+            <p class="text-sm text-slate-500 mt-1">Частки розраховано від орієнтовних цифр звіту (~3 000 фото, ~1 200 відео, &gt;1 000 текстів).</p>
+          </div>
+          <div class="chart-container-sm flex-1 flex items-center">
+            <canvas id="dakoShareChart"></canvas>
+          </div>
+          <div class="mt-4 pt-4 border-t border-slate-100 text-xs sm:text-sm text-slate-600 flex items-start gap-2">
+            <span class="text-digviolet font-bold shrink-0">🎯 Методологічний зсув:</span>
+            <span>На відміну від паперових справ XVIII–XX ст. (<span class="font-mono text-xs">Ф.–Оп.–Спр.–Арк.</span>), <strong>~80,8%</strong> оцінкового обсягу складають фото- й відеофайли з верифікацією через електронні метадані.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="protocol" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <div class="flex items-center gap-3 mb-3">
+          <span class="w-10 h-10 rounded-xl bg-emerald-50 text-vergreen flex items-center justify-center text-xl">🛡️</span>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-vergreen">Розділ 5 · Контроль якості та нульові галюцинації</p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Чотириступеневий протокол верифікації та причини відсіювання</h2>
+          </div>
+        </div>
+        <p class="text-slate-600 leading-relaxed max-w-4xl">
+          Жоден документ не потрапляв до Таблиці 1 без наскрізного підтвердження всіх чотирьох воріт автентичності. У результаті жорсткого фільтра <strong>10 релевантних за темою джерел було прозоро відсіяно</strong> та локалізовано для офлайн-перевірки в читальних залах.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-8">
+        <h3 class="text-lg font-bold text-navy mb-5 text-center sm:text-left">Схема перевірки першоджерела (без домислювання реквізитів)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-7 gap-3 items-stretch">
+          <div class="bg-blue-50 border border-blue-200 rounded-xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-7 h-7 rounded-full bg-cobalt text-white text-xs font-bold flex items-center justify-center">1</span>
+              <span class="text-lg">🏛️</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy text-sm">Атрибуція фонду</h4>
+              <p class="text-xs text-slate-600 mt-1">Звірка номера фонду з офіційною назвою в путівнику архіву.</p>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center justify-center text-2xl font-bold text-cobalt">➔</div>
+          <div class="flex md:hidden items-center justify-center text-xl font-bold text-cobalt py-1">▼</div>
+
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-7 h-7 rounded-full bg-azure text-white text-xs font-bold flex items-center justify-center">2</span>
+              <span class="text-lg">🔢</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy text-sm">Повнота шифру</h4>
+              <p class="text-xs text-slate-600 mt-1">Наявність усіх елементів: Ф., Оп. (де є), Спр., Арк.</p>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center justify-center text-2xl font-bold text-azure">➔</div>
+          <div class="flex md:hidden items-center justify-center text-xl font-bold text-azure py-1">▼</div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-7 h-7 rounded-full bg-archgold text-navy text-xs font-bold flex items-center justify-center">3</span>
+              <span class="text-lg">📝</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy text-sm">Текст і дата</h4>
+              <p class="text-xs text-slate-600 mt-1">Точний збіг заголовка, дати й дослівної цитати (регести).</p>
+            </div>
+          </div>
+
+          <div class="hidden md:flex items-center justify-center text-2xl font-bold text-amber-600">➔</div>
+          <div class="flex md:hidden items-center justify-center text-xl font-bold text-amber-600 py-1">▼</div>
+
+          <div class="bg-violet-50 border border-violet-200 rounded-xl p-4 flex flex-col justify-between">
+            <div class="flex items-center justify-between mb-2">
+              <span class="w-7 h-7 rounded-full bg-digviolet text-white text-xs font-bold flex items-center justify-center">4</span>
+              <span class="text-lg">🔎</span>
+            </div>
+            <div>
+              <h4 class="font-bold text-navy text-sm">Фоліація та URL</h4>
+              <p class="text-xs text-slate-600 mt-1">Відсутність OCR-спотворень штампів і доступний першоджерельний лінк.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4 pt-5 border-t border-slate-100">
+          <div class="flex items-center gap-4 bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+            <span class="w-12 h-12 rounded-xl bg-vergreen text-white text-xl flex items-center justify-center shrink-0">✓</span>
+            <div>
+              <div class="text-sm font-bold text-emerald-950">Пройшли всі 4 етапи → Таблиця 1</div>
+              <div class="text-xs text-emerald-800 mt-0.5"><strong>8 автентичних першоджерел</strong> (ДСТУ 8302:2015, прямі посилання)</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-4 bg-rose-50 border border-rose-200 rounded-xl p-4">
+            <span class="w-12 h-12 rounded-xl bg-gaprose text-white text-xl flex items-center justify-center shrink-0">✕</span>
+            <div>
+              <div class="text-sm font-bold text-rose-950">Не пройшли хоча б 1 етап → Протокол відсіювання</div>
+              <div class="text-xs text-rose-800 mt-0.5"><strong>10 джерел</strong> (винесено на цільове замовлення <em>de visu</em> у залах)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col">
+          <div class="mb-4">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-gaprose mb-2">Впорядкований рейтинг (n = 10)</span>
+            <h3 class="text-lg font-bold text-navy">Класифікація відсіяних джерел за головною причиною</h3>
+            <p class="text-sm text-slate-500 mt-1">Кожен із 10 кандидатів віднесено до однієї провідної причини вилучення.</p>
+          </div>
+          <div class="chart-container flex-1">
+            <canvas id="rejectionChart"></canvas>
+          </div>
+          <p class="mt-4 pt-4 border-t border-slate-100 text-xs text-slate-500">
+            Розподіл пунктів Протоколу: неповний шифр/аркуші/OCR (№ 1, 2, 6, 9); недоступний PDF чи брак заголовків/тексту (№ 3, 4, 7); атрибуція архіву (№ 5, 8); відсутній паперовий шифр для цифрової колекції (№ 10).
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="bg-white rounded-2xl shadow-md border-l-4 border-gaprose p-6 flex-1">
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 mb-3">Кейс № 8 · Виявлена помилка вторинного джерела</span>
+            <h3 class="text-lg font-bold text-navy">Чому відсіяно статистику шкіл 1955–1961 рр. (86% → 68,7%)?</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              У вторинній публікації 2014 р. ці відомі цифри скорочення українськомовних шкіл були приписані шифру <span class="font-mono text-xs bg-rose-50 text-rose-800 px-1.5 py-0.5 rounded">ТЦДАВО (ЦДАВО) — Ф. 1, Оп. 24, Спр. 4925, Арк. 108–111</span>.
+            </p>
+            <div class="mt-4 space-y-2.5 text-xs">
+              <div class="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <strong class="text-navy">У ЦДАВО України:</strong> Ф. 1 належить Верховній Раді УРСР — опис 24 ЦК КПУ там відсутній.
+              </div>
+              <div class="p-3 rounded-lg bg-emerald-50 border border-emerald-200">
+                <strong class="text-vergreen">Насправді:</strong> <span class="font-mono">Ф. 1, Оп. 24</span> — це керівний партійний фонд ЦК КПУ у <strong>ЦДАГО України</strong>.
+              </div>
+            </div>
+            <p class="text-xs text-slate-500 mt-4">Саме тому факт не використано на жодному графіку до прямої звірки справи в читальному залі.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="registry" class="scroll-mt-20">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 sm:p-8 mb-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-blue-50 text-cobalt flex items-center justify-center text-xl">📚</span>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-cobalt">Розділ 6 · Інтерактивний довідник</p>
+              <h2 class="font-serif text-2xl sm:text-3xl font-bold text-navy">Верифіковані першоджерела, фонди та відсіяний список</h2>
+            </div>
+          </div>
+          <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200 shrink-0 self-start">
+            <button data-view="verified" class="view-switch px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all tab-active">8 верифікованих</button>
+            <button data-view="fonds" class="view-switch px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-navy">12 фондів</button>
+            <button data-view="rejected" class="view-switch px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-all text-slate-600 hover:text-navy">10 відсіяних</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-verified" class="space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500 mr-1">Фільтр за архівом:</span>
+          <button data-archive="ALL" class="archive-filter px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors tab-active">Усі (8)</button>
+          <button data-archive="ЦДІАК" class="archive-filter px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-cobalt transition-colors">ЦДІАК України (2)</button>
+          <button data-archive="ЦДАВО" class="archive-filter px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-cobalt transition-colors">ЦДАВО України (2)</button>
+          <button data-archive="ЦДАГО" class="archive-filter px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-cobalt transition-colors">ЦДАГО України (3)</button>
+          <button data-archive="ГДА СБУ" class="archive-filter px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:border-cobalt transition-colors">ГДА СБУ (1)</button>
+        </div>
+        <div id="verifiedCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+      </div>
+
+      <div id="panel-fonds" class="hidden">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-navy text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-5 py-3.5 text-left font-semibold">Архів та № фонду</th>
+                  <th class="px-5 py-3.5 text-left font-semibold">Офіційна назва фонду</th>
+                  <th class="px-5 py-3.5 text-left font-semibold">Крайні дати</th>
+                  <th class="px-5 py-3.5 text-left font-semibold">Підрядкова виноска (ДСТУ 8302:2015)</th>
+                </tr>
+              </thead>
+              <tbody id="fondsTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="panel-rejected" class="hidden">
+        <div class="bg-white rounded-2xl shadow-md border border-slate-200/80 overflow-hidden">
+          <div class="p-4 bg-rose-50/70 border-b border-rose-100 text-xs sm:text-sm text-rose-900">
+            Прозорий список джерел, які не включено до зведеної матриці верифікації через недотримання хоча б однієї з чотирьох умов автентичності. Використовуйте як план офлайн-перевірки.
+          </div>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-slate-200 text-sm">
+              <thead class="bg-slate-800 text-white text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3 text-left font-semibold">№</th>
+                  <th class="px-4 py-3 text-left font-semibold">Трек</th>
+                  <th class="px-4 py-3 text-left font-semibold">Кандидат-джерело / Сигнатура</th>
+                  <th class="px-4 py-3 text-left font-semibold">Причина відсіювання</th>
+                  <th class="px-4 py-3 text-left font-semibold">Категорія</th>
+                </tr>
+              </thead>
+              <tbody id="rejectedTableBody" class="divide-y divide-slate-100 bg-white"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-navy text-white rounded-3xl shadow-xl p-6 sm:p-10 relative overflow-hidden">
+      <div class="relative z-10">
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-archgold/20 border border-archgold/40 text-amber-200 mb-3">План подальшої роботи дослідника (de visu)</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mb-6">Пріоритетні завдання для читальних залів</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5">
+            <div class="text-archgold text-xl mb-2">1 · Закрити прогалину Треку 2</div>
+            <p class="text-sm text-slate-200 leading-relaxed">Офлайн-звірка виноски 2 в журналі <em>«З архівів ВУЧК»</em> (2011, № 1) та перегляд справ <span class="font-mono text-xs text-sky-200">ЦДАВО ф. 2 оп. 1 (спр. 126, 576, 691, 713)</span> і <span class="font-mono text-xs text-sky-200">ГДА СБУ ф. 5 спр. 66646</span>.</p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5">
+            <div class="text-emerald-300 text-xl mb-2">2 · Уточнити пагінацію</div>
+            <p class="text-sm text-slate-200 leading-relaxed">Візуально звірити штампи аркушів брошури П. Коваля (<span class="font-mono text-xs text-sky-200">ГДА СБУ ф. 13 спр. 372 т. 11</span>), уточнити аркуші справи Кошарського (<span class="font-mono text-xs text-sky-200">арк. 9–17 vs 2–10</span>) та спецповідомлень <span class="font-mono text-xs text-sky-200">ГДА СБУ ф. 16</span>.</p>
+          </div>
+          <div class="bg-white/10 border border-white/15 rounded-2xl p-5">
+            <div class="text-sky-300 text-xl mb-2">3 · Перевірити атрибуцію ЦДАГО</div>
+            <p class="text-sm text-slate-200 leading-relaxed">Замовити <span class="font-mono text-xs text-sky-200">ЦДАГО України, ф. 1, оп. 24, спр. 4925, арк. 108–111</span> для прямої верифікації статистики скорочення українськомовних шкіл у 1955–1961 рр.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <div class="font-semibold text-navy">Архівна верифікація першоджерел історії України (XVIII–XXI ст.)</div>
+        <div class="mt-1">Оформлення бібліографічних посилань: <strong>ДСТУ 8302:2015</strong> · Спеціальність 032 «Історія та археологія».</div>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="px-2.5 py-1 rounded-full bg-blue-50 text-cobalt font-medium">Палітра: Brilliant Blues + Archival Gold</span>
+        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-vergreen font-medium">Графіка: Canvas (Chart.js) та HTML/CSS</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden bg-navy text-white px-4 py-3 rounded-xl shadow-2xl border border-skybright/30 text-sm font-medium flex items-center gap-2">
+    <span>📋</span>
+    <span id="toastMsg">Бібліографічний опис скопійовано!</span>
+  </div>
+
+  <script>
+    function wrapLabel(label, maxLen = 16) {
+      if (typeof label !== 'string' || label.length <= maxLen) return label;
+      const words = label.split(' ');
+      const lines = [];
+      let current = '';
+      for (const word of words) {
+        const candidate = current ? current + ' ' + word : word;
+        if (candidate.length <= maxLen) {
+          current = candidate;
+        } else {
+          if (current) lines.push(current);
+          current = word;
+        }
+      }
+      if (current) lines.push(current);
+      return lines;
+    }
+
+    const commonTooltipTitle = function(tooltipItems) {
+      const item = tooltipItems[0];
+      let label = item.chart.data.labels[item.dataIndex];
+      if (Array.isArray(label)) {
+        return label.join(' ');
+      } else {
+        return label;
+      }
+    };
+
+    Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    Chart.defaults.color = '#334155';
+
+    new Chart(document.getElementById('tracksChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Трек 1: Гетьманщина та цензура',
+          'Трек 2: Червоний терор 1919–1920',
+          'Трек 3: Колективізація і Голодомор',
+          'Трек 4: Лінгвоцид та освіта УРСР',
+          'Трек 5: ОУН/УПА і спецгрупи МДБ',
+          'Трек 6: Відкриті портали і війна'
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [
+          {
+            label: 'Верифіковано (Табл. 1)',
+            data: [2, 0, 2, 1, 2, 1],
+            backgroundColor: '#1D4ED8',
+            borderRadius: 6,
+            borderSkipped: false
+          },
+          {
+            label: 'Відсіяно (Протокол)',
+            data: [2, 3, 2, 1, 1, 1],
+            backgroundColor: '#E11D48',
+            borderRadius: 6,
+            borderSkipped: false
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            stacked: true,
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            ticks: { stepSize: 1 },
+            grid: { color: '#E2E8F0' },
+            title: { display: true, text: 'Кількість документів' }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { usePointStyle: true, padding: 16 }
+          },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('archiveDonutChart'), {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'ЦДАГО України (ЦК КПУ)',
+          'ЦДІАК України (м. Київ)',
+          'ЦДАВО України (вищі органи)',
+          'ГДА СБУ (колекція видань)'
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [{
+          data: [3, 2, 2, 1],
+          backgroundColor: ['#1D4ED8', '#0284C7', '#F59E0B', '#059669'],
+          borderWidth: 3,
+          borderColor: '#FFFFFF',
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '62%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { usePointStyle: true, padding: 14, font: { size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                const val = ctx.raw;
+                const pct = ((val / 8) * 100).toFixed(1).replace('.', ',');
+                return ' ' + val + ' од. (' + pct + '%)';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('fondsChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'ЦДАВО України (Ф. 2, 24, 166, 1064, 3833)',
+          'ЦДІАК України (Ф. 54, 220, 442, 707)',
+          'ГДА СБУ (Ф. 13, Ф. 16)',
+          'ЦДАГО України (Ф. 1, чотири описи)'
+        ].map(l => wrapLabel(l, 18)),
+        datasets: [{
+          label: 'Кількість перевірених фондів у Табл. 2',
+          data: [5, 4, 2, 1],
+          backgroundColor: ['#0284C7', '#1D4ED8', '#059669', '#F59E0B'],
+          borderRadius: 8,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 6,
+            ticks: { stepSize: 1 },
+            grid: { color: '#E2E8F0' }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                return ' Перевірено фондів: ' + ctx.raw;
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('holodomorChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Місячний план хлібозаготівель',
+          'Річний план (до минулого року)'
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [
+          {
+            label: 'Виконано (%)',
+            data: [18, 38],
+            backgroundColor: '#1D4ED8',
+            borderRadius: 6
+          },
+          {
+            label: 'Недовиконання (%)',
+            data: [82, 62],
+            backgroundColor: '#E11D48',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            stacked: true,
+            grid: { display: false }
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            max: 100,
+            ticks: {
+              callback: function(v) { return v + '%'; }
+            },
+            grid: { color: '#E2E8F0' }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { usePointStyle: true }
+          },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                return ' ' + ctx.dataset.label + ': ' + ctx.raw + '%';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('dakoGrowthChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Первинний відбір (~1 000 од.)',
+          'Розширена колекція (~5 000 од.)'
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [
+          {
+            label: 'Фотодокументи (~)',
+            data: [500, 3000],
+            backgroundColor: '#1D4ED8',
+            borderRadius: 4
+          },
+          {
+            label: 'Відеодокументи (~)',
+            data: [250, 1200],
+            backgroundColor: '#7C3AED',
+            borderRadius: 4
+          },
+          {
+            label: 'Текстові документи (>)',
+            data: [170, 1000],
+            backgroundColor: '#F59E0B',
+            borderRadius: 4
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            stacked: true,
+            grid: { display: false }
+          },
+          y: {
+            stacked: true,
+            beginAtZero: true,
+            grid: { color: '#E2E8F0' },
+            title: { display: true, text: 'Орієнтовна кількість одиниць' }
+          }
+        },
+        plugins: {
+          legend: {
+            position: 'top',
+            labels: { usePointStyle: true }
+          },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                return ' ' + ctx.dataset.label + ': ' + ctx.raw.toLocaleString('uk-UA') + ' од.';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('dakoShareChart'), {
+      type: 'doughnut',
+      data: {
+        labels: [
+          'Фотодокументи (~3 000)',
+          'Відеодокументи (~1 200)',
+          'Текстові документи (>1 000)'
+        ].map(l => wrapLabel(l, 16)),
+        datasets: [{
+          data: [3000, 1200, 1000],
+          backgroundColor: ['#1D4ED8', '#7C3AED', '#F59E0B'],
+          borderWidth: 3,
+          borderColor: '#FFFFFF',
+          hoverOffset: 8
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        cutout: '58%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: { usePointStyle: true, padding: 14, font: { size: 11 } }
+          },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                const total = 5200;
+                const pct = ((ctx.raw / total) * 100).toFixed(1).replace('.', ',');
+                return ' ~' + ctx.raw.toLocaleString('uk-UA') + ' од. (~' + pct + '%)';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('rejectionChart'), {
+      type: 'bar',
+      data: {
+        labels: [
+          'Неповний шифр, брак аркушів чи OCR',
+          'Недоступний PDF або брак повного тексту',
+          'Помилкова чи непевна атрибуція архіву',
+          'Цифрові колекції без паперового шифру'
+        ].map(l => wrapLabel(l, 18)),
+        datasets: [{
+          label: 'Кількість відсіяних джерел',
+          data: [4, 3, 2, 1],
+          backgroundColor: ['#E11D48', '#F59E0B', '#7C3AED', '#0284C7'],
+          borderRadius: 8,
+          barThickness: 28
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+          x: {
+            beginAtZero: true,
+            max: 5,
+            ticks: { stepSize: 1 },
+            grid: { color: '#E2E8F0' }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { size: 11 } }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              title: commonTooltipTitle,
+              label: function(ctx) {
+                return ' Відсіяно: ' + ctx.raw + ' од. (із 10)';
+              }
+            }
+          }
+        }
+      }
+    });
+
+    const verifiedDocs = [
+      {
+        id: 1,
+        archiveKey: 'ЦДІАК',
+        track: 'Трек 1',
+        date: '3 серпня 1775 р.',
+        title: 'Маніфест імператриці Катерини ІІ про ліквідацію Запорозької Січі',
+        signature: 'ЦДІАК України. Ф. 220. Оп. 1. Спр. 630. Арк. 1–2 зв.',
+        companion: 'Супровідна справа: ЦДІАК України. Ф. 54. Оп. 3. Спр. 9348. Арк. 17',
+        quote: '«нет теперь более Сечи Запорожской в политическом ея уродстве»',
+        myth: 'Міф про «добровільне возз’єднання» та відсутність козацької політичної суб’єктності у XVIII ст.',
+        citation: 'Маніфест імператриці Катерини ІІ про ліквідацію Запорозької Січі. 3 серпня 1775 р. // ЦДІАК України (Центр. держ. іст. архів України, м. Київ). Ф. 220. Оп. 1. Спр. 630. Арк. 1–2 зв. URL: https://cdiak.archives.gov.ua/v_Likvidaciia_Sichi.php (дата звернення: 21.12.2026).',
+        url: 'https://cdiak.archives.gov.ua/v_Likvidaciia_Sichi.php',
+        badgeColor: 'bg-cobalt'
+      },
+      {
+        id: 2,
+        archiveKey: 'ЦДІАК',
+        track: 'Трек 1',
+        date: '22 вересня 1847 р.',
+        title: 'Повідомлення О. С. Траскіна про вилучення книг П. Куліша, М. Чернишенка, М. Костомарова',
+        signature: 'ЦДІАК України. Ф. 707. Оп. 261 (1847). Спр. 18. Арк. 3 і зв.',
+        companion: 'Виконавча доповідь (25.09.1847): арк. 4; справа Костомарова: Ф. 442. Оп. 810. Спр. 174',
+        quote: 'Офіційна археографічна регеста: вилучення за постановою міністра С. С. Уварова з бібліотек училищ Волинської губ. та 1-ї київської гімназії.',
+        myth: 'Імперський міф про «толерантність» до української культури до Валуєвського циркуляру 1863 р.',
+        citation: 'Повідомлення попечителя Київського навчального округу О. С. Траскіна директорам училищ Волинської губернії про вилучення за постановою міністра народної освіти С. С. Уварова з бібліотек книг П. Куліша, М. Чернишенка, М. Костомарова. Відпуск. 22 вересня 1847 р. // ЦДІАК України (Центр. держ. іст. архів України, м. Київ). Ф. 707. Оп. 261 (1847). Спр. 18. Арк. 3 і зв. URL: https://cdiak.archives.gov.ua/v_do_175_zasnuvannia_Kyrylo_Mefodiivskoho_tovarystva.php (дата звернення: 21.12.2026).',
+        url: 'https://cdiak.archives.gov.ua/v_do_175_zasnuvannia_Kyrylo_Mefodiivskoho_tovarystva.php',
+        badgeColor: 'bg-cobalt'
+      },
+      {
+        id: 3,
+        archiveKey: 'ЦДАВО',
+        track: 'Трек 3',
+        date: '12 січня 1930 р.',
+        title: 'Вирок надзвичайної сесії Артемівського окружного суду (с. Парасковіївка)',
+        signature: 'ЦДАВО України. Ф. 24. Оп. 13. Спр. 68. Арк. 67',
+        companion: 'У публікації за попередньою назвою архіву: ЦДАЖР України; засвідчена копія.',
+        quote: '«Гадов-коммунистов перевешаю! Вы грабите крестьян, забираете хлеб и имущество...»',
+        myth: 'Міф про «добровільну колективізацію» на Донеччині та «покірність» українського селянства.',
+        citation: 'Вирок надзвичайної сесії Артемівського окружного суду про розкуркулення й позбавлення волі селян с. Парасковіївки Гришинського р-ну за нездачу лишків хліба з урожаю 1929 р. 12 січня 1930 р. // ЦДАВО України (Центр. держ. архів вищ. органів влади та упр. України). Ф. 24. Оп. 13. Спр. 68. Арк. 67. Засвідчена копія. URL: https://old.archives.gov.ua/Sections/Famine/Publicat/Fam-kolekt-1930.php (дата звернення: 21.12.2026).',
+        url: 'https://old.archives.gov.ua/Sections/Famine/Publicat/Fam-kolekt-1930.php',
+        badgeColor: 'bg-vergreen'
+      },
+      {
+        id: 4,
+        archiveKey: 'ЦДАГО',
+        track: 'Трек 3',
+        date: '25 жовтня 1932 р.',
+        title: 'З постанови Політбюро ЦК КП(б)У про подолання відставання хлібозаготівель',
+        signature: 'ЦДАГО України. Ф. 1. Оп. 20. Спр. 5362. Арк. 8',
+        companion: 'Док. № 13 в офіційній документальній збірці Укрдержархіву щодо Луганщини.',
+        quote: '«...отсутствие должного организующего нажима на важнейшем сейчас участке – на участке борьбы за хлеб»',
+        myth: 'Міф про Голодомор як «стихійний неврожай» без цілеспрямованого примусового вилучення хліба.',
+        citation: 'З постанови Політбюро ЦК КП(б)У про необхідність подолання відставання України у виконанні плану хлібозаготівель. 25 жовтня 1932 р. // ЦДАГО України (Центр. держ. архів громад. об’єднань України). Ф. 1. Оп. 20. Спр. 5362. Арк. 8. URL: https://old.archives.gov.ua/Publicat/Golodomor_Luganshina.pdf (дата звернення: 21.12.2026).',
+        url: 'https://old.archives.gov.ua/Publicat/Golodomor_Luganshina.pdf',
+        badgeColor: 'bg-archgold text-navy'
+      },
+      {
+        id: 5,
+        archiveKey: 'ЦДАГО',
+        track: 'Трек 4',
+        date: 'Початок 1937 р.',
+        title: 'Постанова Оргбюро ЦК КП(б)У щодо діловодства державною українською мовою',
+        signature: 'ЦДАГО України. Ф. 1. Оп. 7. Спр. 469. Арк. 103',
+        companion: 'Супровідні: ЦДАГО Ф. 1 Оп. 20 Спр. 7089; ЦДАВО Ф. 166 Оп. 15 Спр. 9186, 9260, 9235.',
+        quote: '«діловодство в районних апаратах в усіх випадках, коли воно ведеться не рідною мовою, повинне проводитися державною мовою УРСР, тобто українською мовою»',
+        myth: 'Міф про «добровільну, природну русифікацію» та «послідовний розквіт української мови за СРСР».',
+        citation: 'Постанова Оргбюро ЦК КП(б)У щодо ведення діловодства державною українською мовою. Початок 1937 р. // ЦДАГО України (Центр. держ. архів громад. об’єднань України). Ф. 1. Оп. 7. Спр. 469. Арк. 103.',
+        url: 'https://history.org.ua/JournALL/journal/2000/4/3.pdf',
+        badgeColor: 'bg-indigo-600'
+      },
+      {
+        id: 6,
+        archiveKey: 'ГДА СБУ',
+        track: 'Трек 5',
+        date: 'Грудень 1940 р.',
+        title: 'Маніфест Організації українських націоналістів (редакція грудня 1940 р.)',
+        signature: 'ГДА СБУ. Ф. 13. Спр. 376. Т. 4. Арк. 17',
+        companion: 'У комплексі з Актом 30.06.1941: ЦДАВО України. Ф. 3833. Оп. 1. Спр. 5. Арк. 3.',
+        quote: '«У вільній самостійній Україні — вільне щасливе життя»',
+        myth: 'Міф про ОУН як структуру без власної програмної мети відновлення суверенної державності.',
+        citation: 'Маніфест Організації українських націоналістів (редакція грудня 1940 р.). Грудень 1940 р. // ГДА СБУ (Галуз. держ. архів Служби безпеки України). Ф. 13. Спр. 376. Т. 4. Арк. 17.',
+        url: 'https://www.istpravda.com.ua/articles/2018/01/1/151822/',
+        badgeColor: 'bg-azure'
+      },
+      {
+        id: 7,
+        archiveKey: 'ЦДАГО',
+        track: 'Трек 5',
+        date: '15 лютого 1949 р.',
+        title: 'Доповідна записка військового прокурора Кошарського М. С. Хрущову про спецгрупи МДБ',
+        signature: 'ЦДАГО України. Ф. 1. Оп. 16. Спр. 68. Арк. 9–17',
+        companion: 'Оригінал, машинопис. У низці ранніх публікацій вказано пагінацію арк. 2–10.',
+        quote: '«...широко применяются т. н. спецгруппы, действующие под видом бандитов "УПА"»',
+        myth: 'Заперечення практики перевдягнених каральних спецгруп МДБ і провокацій проти цивільних.',
+        citation: 'Доповідна записка військового прокурора військ МВС Українського округу полковника юстиції Кошарського секретареві ЦК КП(б)У М. С. Хрущову «Про факти грубого порушення радянської законності в діяльності т. зв. спецгруп МДБ». 15 лютого 1949 р. // ЦДАГО України (Центр. держ. архів громад. об’єднань України). Ф. 1. Оп. 16. Спр. 68. Арк. 9–17. Оригінал. Машинопис. URL: https://www.reabit.org.ua/files/store/Rovno1.pdf (дата звернення: 21.12.2026).',
+        url: 'https://www.reabit.org.ua/files/store/Rovno1.pdf',
+        badgeColor: 'bg-navy'
+      },
+      {
+        id: 8,
+        archiveKey: 'ЦДАВО',
+        track: 'Трек 6',
+        date: '1 серпня 1918 р.',
+        title: 'Тимчасовий закон про верховне управління Української Держави',
+        signature: 'ЦДАВО України. Ф. 1064. Оп. 1. Спр. 284. Арк. 1–4 зв.',
+        companion: 'Поаркушний відкритий скан на tsdavo.gov.ua (оприлюднено 28.06.2023).',
+        quote: '«...Державний Сенат в складі на той час будучих сенаторів, під проводом Президента...» (підписи Ф. Лизогуба та Завадського)',
+        myth: 'Міф про «хаотичність» Української Держави 1918 р. та теза про «закритість українських архівів».',
+        citation: 'Ухвалений Радою Міністрів Української Держави Тимчасовий закон про верховне управління державою на випадок смерті, тяжкої хвороби і перебування по-за межами держави ясновельможного пана гетьмана всієї України. 1 серпня 1918 р. // ЦДАВО України (Центр. держ. архів вищ. органів влади та упр. України). Ф. 1064. Оп. 1. Спр. 284. Арк. 1–4 зв. URL: https://tsdavo.gov.ua/gmedia-album/f-1064-op-1-spr-284-ark-1-4-zv/ (дата звернення: 21.12.2026).',
+        url: 'https://tsdavo.gov.ua/gmedia-album/f-1064-op-1-spr-284-ark-1-4-zv/',
+        badgeColor: 'bg-azure'
+      }
+    ];
+
+    const fondsData = [
+      ['ЦДІАК України, Ф. 220', 'Колекція документів, зібраних Київською археографічною комісією', 'Виставкові справи щонайм. 1678–1775 рр.*', 'ЦДІАК України. Ф. 220. Оп. 1. Спр. 630. Арк. 1–2 зв.'],
+      ['ЦДІАК України, Ф. 54 (супр.)', 'Друга Малоросійська колегія', '1764–1786 рр.', 'ЦДІАК України. Ф. 54. Оп. 3. Спр. 9348. Арк. 17.'],
+      ['ЦДІАК України, Ф. 707', 'Канцелярія попечителя Київського навчального округу, м. Київ', '1832–1920 рр. (окремі описи 1919 р.)', 'ЦДІАК України. Ф. 707. Оп. 261 (1847). Спр. 18. Арк. 3 і зв.'],
+      ['ЦДІАК України, Ф. 442 (супр.)', 'Канцелярія київського, подільського і волинського генерал-губернатора', '1832–1914 рр. (окремі до 1915 р.)', 'ЦДІАК України. Ф. 442. Оп. 810. Спр. 174. Арк. 1 і зв.'],
+      ['ЦДАВО України, Ф. 2 (аудит Тр. 2)', 'Кабінет Міністрів України (кол. РНК УСРР / РМ УРСР)', 'Попередники з 30.12.1917 / 29.01.1919*', 'ЦДАВО України. Ф. 2. Оп. 1. Спр. 576. Арк. 14–14 зв.'],
+      ['ЦДАВО України, Ф. 24', 'Верховний суд Української РСР, м. Харків, м. Київ', 'У фрагментах Реєстру не вказано*', 'ЦДАВО України. Ф. 24. Оп. 13. Спр. 68. Арк. 67.'],
+      ['ЦДАВО України, Ф. 166 (супр.)', 'Міністерство освіти України (кол. НКО УСРР / МО УРСР)', 'У фрагментах Реєстру не вказано*', 'ЦДАВО України. Ф. 166. Оп. 15. Спр. 9186. Арк. 28.'],
+      ['ЦДАВО України, Ф. 1064', 'Рада Міністрів Української Держави, м. Київ', 'Квітень–грудень 1918 р.', 'ЦДАВО України. Ф. 1064. Оп. 1. Спр. 284. Арк. 1–4 зв.'],
+      ['ЦДАВО України, Ф. 3833 (супр.)', 'Крайовий провід ОУН на західноукраїнських землях', '1941–1946 рр.', 'ЦДАВО України. Ф. 3833. Оп. 1. Спр. 5. Арк. 3.'],
+      ['ЦДАГО України, Ф. 1', 'Центральний комітет Комуністичної партії України (ЦК КПУ)', '1917–1991 рр. (окремі описи 1918–1991)', 'ЦДАГО України. Ф. 1. Оп. 16. Спр. 68. Арк. 9–17.'],
+      ['ГДА СБУ, Ф. 13', 'Колекція друкованих видань КГБ (КДБ) УРСР', '1920–1992 рр.', 'ГДА СБУ. Ф. 13. Спр. 376. Т. 4. Арк. 17.'],
+      ['ГДА СБУ, Ф. 16 (аудит Тр. 3)', 'Секретаріат ДПУ УСРР – КДБ УРСР, м. Київ', '1930–1991 рр.', 'ГДА СБУ. Ф. 16. Оп. 25 (1951 р.). Спр. 3. Арк. 1.']
+    ];
+
+    const rejectedData = [
+      [1, 'Трек 1', 'Заборона хреста на могилі Т. Шевченка (ЦДІАК, ф. 442, оп. 536)', 'Відсутні номер справи (Спр.) та номери аркушів (Арк.) у фрагменті виставки.', 'Неповний шифр'],
+      [2, 'Трек 1', 'Валуєвський циркуляр (ЦДІАК, ф. 442, оп. 812, спр. 106; оп. 813, спр. 672, 637)', 'Відсутні аркуші (Арк.), точні заголовки, дати й дослівні цитати.', 'Неповний шифр'],
+      [3, 'Трек 2', 'Прокламація Київської губНК (лютий 1919 р.) про розстріл заручників', 'Повний PDF-файл із виноскою 2 недоступний для перевірки Ф., Оп., Спр., Арк.', 'Недоступний PDF'],
+      [4, 'Трек 2', 'Придушення повстанства (ЦДАВО, ф. 2, оп. 1, спр. 691, 713)', 'Наведено лише бібліографічні шифри без заголовків, дат і цитат.', 'Брак тексту'],
+      [5, 'Трек 2', 'Журнал колегії ВУЧК від 15.08.1919 (Ф. 32. Спр. 21923. Арк. 1)', 'Неможливо однозначно підтвердити архівну установу, до якої належить Ф. 32.', 'Атрибуція архіву'],
+      [6, 'Трек 3', 'Док. № 80 — повідомлення Рапоти про жіночі «волинки» (до 02.05.1930)', 'Обірвана архівна легенда наприкінці документа у доступному тексті.', 'Неповний шифр'],
+      [7, 'Трек 3', 'Спецповідомлення ДПУ 1932–1933 рр. (ГДА СБУ, ф. 16, оп. 25, спр. 3)', 'Неповна екстракція: відсутні індивідуальні заголовки й тексти документів.', 'Брак тексту'],
+      [8, 'Трек 4', 'Статистика скорочення шкіл 86% → 68,7% («ЦДАВО — Ф. 1, Оп. 24, Спр. 4925»)', 'Помилкова атрибуція: Ф. 1 Оп. 24 — це фонд ЦК КПУ у ЦДАГО, а не ЦДАВО.', 'Атрибуція архіву'],
+      [9, 'Трек 5', 'Лист С. Бандери (ф. 13, спр. 372, т. 32) та PDF П. Коваля (т. 11)', 'Брак номерів Арк. на avr.org.ua; OCR спотворив штампи аркушів у PDF.', 'Неповний шифр'],
+      [10, 'Трек 6', 'Воєнні колекції 2022–2023 рр. (ЦДАЕА, ДАКО, ДАТО)', 'Народжено-цифровим колекціям не присвоєно традиційних шифрів Ф./Оп./Спр./Арк.', 'Без паперового шифру']
+    ];
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    function copyText(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast('Бібліографічний опис (ДСТУ 8302:2015) скопійовано!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.focus();
+      area.select();
+      try {
+        document.execCommand('copy');
+        showToast('Бібліографічний опис скопійовано!');
+      } catch (e) {
+        showToast('Не вдалося скопіювати автоматично.');
+      }
+      document.body.removeChild(area);
+    }
+
+    function renderVerifiedCards(filterKey) {
+      const grid = document.getElementById('verifiedCardsGrid');
+      const items = filterKey === 'ALL' ? verifiedDocs : verifiedDocs.filter(d => d.archiveKey === filterKey);
+      grid.innerHTML = '';
+      items.forEach(doc => {
+        const card = document.createElement('article');
+        card.className = 'bg-white rounded-2xl shadow-md border border-slate-200/80 p-6 flex flex-col justify-between hover:shadow-lg transition-shadow';
+        card.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${doc.badgeColor} ${doc.badgeColor.includes('text-') ? '' : 'text-white'}">Док. ${doc.id} · ${doc.archiveKey}</span>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">${doc.track}</span>
+              </div>
+              <span class="font-mono text-xs text-slate-500 font-medium">${doc.date}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-navy leading-snug">${doc.title}</h3>
+            <div class="mt-2.5 bg-slate-50 border border-slate-200 rounded-lg px-3 py-2 font-mono text-xs text-cobalt font-semibold break-words">${doc.signature}</div>
+            <p class="text-[11px] text-slate-500 mt-1.5">${doc.companion}</p>
+            <div class="mt-3 p-3 rounded-xl bg-blue-50/60 border border-blue-100 text-xs sm:text-sm text-slate-700 italic leading-relaxed">${doc.quote}</div>
+            <div class="mt-3 text-xs text-slate-600">
+              <strong class="text-gaprose">Спростовує міф:</strong> ${doc.myth}
+            </div>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <a href="${doc.url}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-semibold text-cobalt hover:text-navy transition-colors">🔗 Перевірити першоджерело ↗</a>
+            <button type="button" data-copy-id="${doc.id}" class="copy-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-cobalt hover:text-white text-slate-700 text-xs font-semibold transition-colors">📋 Копіювати за ДСТУ</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+      grid.querySelectorAll('.copy-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const found = verifiedDocs.find(d => d.id === Number(btn.dataset.copyId));
+          if (found) copyText(found.citation);
+        });
+      });
+    }
+
+    function renderFondsTable() {
+      const tbody = document.getElementById('fondsTableBody');
+      tbody.innerHTML = fondsData.map(row => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-5 py-3.5 font-mono text-xs font-semibold text-cobalt whitespace-nowrap">${row[0]}</td>
+          <td class="px-5 py-3.5 text-xs sm:text-sm text-navy font-medium">${row[1]}</td>
+          <td class="px-5 py-3.5 text-xs text-slate-600">${row[2]}</td>
+          <td class="px-5 py-3.5 font-mono text-xs text-slate-700">${row[3]}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRejectedTable() {
+      const tbody = document.getElementById('rejectedTableBody');
+      const catStyle = {
+        'Неповний шифр': 'bg-rose-100 text-rose-800',
+        'Недоступний PDF': 'bg-amber-100 text-amber-800',
+        'Брак тексту': 'bg-amber-100 text-amber-800',
+        'Атрибуція архіву': 'bg-violet-100 text-violet-800',
+        'Без паперового шифру': 'bg-sky-100 text-sky-800'
+      };
+      tbody.innerHTML = rejectedData.map(row => `
+        <tr class="hover:bg-slate-50 transition-colors">
+          <td class="px-4 py-3 text-xs font-bold text-slate-500">${row[0]}</td>
+          <td class="px-4 py-3 text-xs font-semibold text-navy whitespace-nowrap">${row[1]}</td>
+          <td class="px-4 py-3 text-xs sm:text-sm text-navy font-medium">${row[2]}</td>
+          <td class="px-4 py-3 text-xs text-slate-600">${row[3]}</td>
+          <td class="px-4 py-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${catStyle[row[4]] || 'bg-slate-100 text-slate-700'}">${row[4]}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    document.querySelectorAll('.archive-filter').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.archive-filter').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('border-slate-300', 'bg-white', 'text-slate-700');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('border-slate-300', 'bg-white', 'text-slate-700');
+        renderVerifiedCards(btn.dataset.archive);
+      });
+    });
+
+    document.querySelectorAll('.view-switch').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.view-switch').forEach(b => {
+          b.classList.remove('tab-active');
+          b.classList.add('text-slate-600');
+        });
+        btn.classList.add('tab-active');
+        btn.classList.remove('text-slate-600');
+        ['verified', 'fonds', 'rejected'].forEach(v => {
+          document.getElementById('panel-' + v).classList.toggle('hidden', v !== btn.dataset.view);
+        });
+      });
+    });
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = Array.from(navLinks).map(l => document.getElementById(l.dataset.nav)).filter(Boolean);
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('nav-active', link.dataset.nav === entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-25% 0px -65% 0px', threshold: 0 });
+    sections.forEach(sec => observer.observe(sec));
+
+    renderVerifiedCards('ALL');
+    renderFondsTable();
+    renderRejectedTable();
+  </script>
+</body>
+</html>
